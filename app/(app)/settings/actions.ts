@@ -31,3 +31,26 @@ export async function setRole(fd: FormData) {
   if (!data?.length) back("/settings", "error", "Only admins can change roles.");
   back("/settings", "ok", "Team member updated.");
 }
+
+export async function saveInvoiceSettings(fd: FormData) {
+  const supabase = await createClient();
+  const s = (k: string) => String(fd.get(k) ?? "").trim() || null;
+  const { data, error } = await supabase.from("company_settings").update({
+    uen: s("uen"), address: s("address"), business_contact: s("business_contact"), bank_label: s("bank_label"),
+    receiving_account_name: s("receiving_account_name"), receiving_account_number: s("receiving_account_number"),
+    paynow_id: s("paynow_id"), instagram: s("instagram"), website: s("website"),
+  }).eq("id", 1).select("id");
+  if (error) back("/settings", "error", dbError(error));
+  if (!data?.length) back("/settings", "error", "Only admins can change settings.");
+  revalidatePath("/", "layout");
+  back("/settings", "ok", "Invoice details saved.");
+}
+
+export async function setInvoiceCounter(fd: FormData) {
+  const supabase = await createClient();
+  const year = Number(fd.get("year")), last = String(fd.get("last") ?? "").trim();
+  if (!/^\d+$/.test(last) || !Number.isInteger(year)) back("/settings", "error", "Enter the last invoice number used, as a whole number.");
+  const { error } = await supabase.rpc("set_invoice_counter", { p_year: year, p_last: Number(last) });
+  if (error) back("/settings", "error", dbError(error));
+  back("/settings", "ok", `Next invoice will be ${year} - ${Number(last) + 1}.`);
+}

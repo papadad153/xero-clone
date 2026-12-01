@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const GROUPS = [
-  { label: "Operations", links: [{ href: "/tasks", label: "Task board" }, { href: "/leads", label: "Leads" }] },
+  { label: "Operations", links: [{ href: "/tasks", label: "Task board" }, { href: "/leads", label: "Leads" }, { href: "/invoices", label: "Invoices" }] },
   { label: "Payments", links: [
     { href: "/", label: "Overview" }, { href: "/bills", label: "Bills" }, { href: "/pay", label: "Pay suppliers" },
     { href: "/batches", label: "Batches" }, { href: "/suppliers", label: "Suppliers" },

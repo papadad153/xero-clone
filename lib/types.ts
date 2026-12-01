@@ -39,6 +39,8 @@ export interface Payment {
 export interface CompanySettings {
   company_name: string; uob_company_id: string | null; originating_account_number: string | null;
   originating_account_name: string | null; default_payment_method: PaymentMethod;
+  uen: string | null; address: string | null; business_contact: string | null; bank_label: string | null;
+  receiving_account_name: string | null; receiving_account_number: string | null; paynow_id: string | null; instagram: string | null; website: string | null;
 }
 
 export type TaskStatus = "todo" | "doing" | "done";
@@ -68,3 +70,18 @@ export interface Yacht { id: string; supplier_id: string; name: string; max_pax:
 
 export interface YachtAmenity { id?: string; position: number; name: string; quantity: string }
 export interface YachtAddon { id?: string; position: number; name: string; unit_label: string; price: string | null }
+
+export interface Invoice {
+  id: string; invoice_no: string; year: number; seq: number; status: "draft" | "sent" | "paid" | "void";
+  invoice_date: string; client_company: string; client_address: string | null; client_contact: string | null;
+  client_mobile: string | null; client_email: string | null; client_ref: string | null;
+  yacht_id: string | null; yacht_name: string; charter_date: string | null; start_time: string | null; end_time: string | null;
+  hours: string | null; guests: number | null; service_pct: string; subtotal: string; service_amount: string;
+  discount: string; total: string; notes: string | null; invoice_lines?: InvoiceLine[];
+}
+export interface InvoiceLine { id?: string; position: number; line_type: "priced" | "included" | "complimentary"; description: string; quantity: string | null; amount: string | null }
+export interface InvoiceCompany {
+  company_name: string; uen: string | null; address: string | null; business_contact: string | null; bank_label: string | null;
+  receiving_account_name: string | null; receiving_account_number: string | null; paynow_id: string | null;
+  instagram: string | null; website: string | null;
+}
