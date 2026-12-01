@@ -1,0 +1,39 @@
+export type Role = "pending" | "staff" | "approver" | "admin";
+export type BillStatus = "draft" | "awaiting_approval" | "approved" | "paid" | "void";
+export type BatchStatus = "draft" | "exported" | "paid" | "cancelled";
+export type PaymentStatus = "pending" | "exported" | "paid" | "failed" | "cancelled";
+export type PaymentMethod = "FAST" | "GIRO";
+
+export interface Profile { id: string; email: string; full_name: string | null; role: Role }
+
+export interface Supplier {
+  id: string; name: string; uen: string | null; email: string | null; phone: string | null;
+  bank_name: string; bank_bic: string; account_number: string; account_name: string;
+  payment_method: PaymentMethod; is_active: boolean; notes: string | null;
+}
+
+export interface Bill {
+  id: string; supplier_id: string; bill_number: string; reference: string | null;
+  bill_date: string; due_date: string; currency: string;
+  subtotal: string; gst_amount: string; total: string; amount_paid: string; balance: string;
+  status: BillStatus; notes: string | null; approved_at: string | null;
+  suppliers?: { name: string } | null;
+}
+
+export interface Batch {
+  id: string; batch_number: string; value_date: string; status: BatchStatus;
+  originating_account_number: string | null; total_amount: string; payment_count: number;
+  file_name: string | null; created_at: string; exported_at: string | null; paid_at: string | null; cancelled_at: string | null;
+}
+
+export interface Payment {
+  id: string; batch_id: string; bill_id: string; supplier_id: string; amount: string;
+  payee_name: string; payee_bank_bic: string; payee_account_number: string; payee_email: string | null;
+  payment_method: PaymentMethod; payment_reference: string; status: PaymentStatus;
+  failure_reason: string | null; paid_at: string | null;
+}
+
+export interface CompanySettings {
+  company_name: string; uob_company_id: string | null; originating_account_number: string | null;
+  originating_account_name: string | null; default_payment_method: PaymentMethod;
+}

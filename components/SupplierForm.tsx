@@ -1,0 +1,61 @@
+"use client";
+import { useState } from "react";
+import { SG_BANKS } from "@/lib/banks";
+import type { Supplier } from "@/lib/types";
+
+export function SupplierForm({ supplier, action }: { supplier?: Supplier; action: (fd: FormData) => void }) {
+  const known = SG_BANKS.find((b) => b.bic === supplier?.bank_bic);
+  const [bankKey, setBankKey] = useState(supplier ? (known ? known.bic : "other") : "");
+  const [bankName, setBankName] = useState(supplier?.bank_name ?? "");
+  const [bic, setBic] = useState(supplier?.bank_bic ?? "");
+
+  function pickBank(v: string) {
+    setBankKey(v);
+    const b = SG_BANKS.find((x) => x.bic === v);
+    if (b) { setBankName(b.name); setBic(b.bic); } else { setBankName(""); setBic(""); }
+  }
+
+  return (
+    <form action={action} className="card grid gap-4 md:grid-cols-2">
+      {supplier && <input type="hidden" name="id" value={supplier.id} />}
+      <div className="md:col-span-2"><label className="label">Supplier name *</label><input name="name" className="input" required defaultValue={supplier?.name} /></div>
+      <div><label className="label">UEN</label><input name="uen" className="input" defaultValue={supplier?.uen ?? ""} /></div>
+      <div><label className="label">Email (payment advice)</label><input name="email" type="email" className="input" defaultValue={supplier?.email ?? ""} /></div>
+      <div><label className="label">Phone</label><input name="phone" className="input" defaultValue={supplier?.phone ?? ""} /></div>
+      <div>
+        <label className="label">Payment method *</label>
+        <select name="payment_method" className="input" defaultValue={supplier?.payment_method ?? "GIRO"}>
+          <option value="GIRO">GIRO (1–3 business days, lower fee)</option>
+          <option value="FAST">FAST (immediate)</option>
+        </select>
+      </div>
+
+      <div className="md:col-span-2 mt-2 border-t pt-4 text-sm font-semibold text-slate-700">Bank details — check against the supplier&apos;s invoice</div>
+      <div>
+        <label className="label">Bank *</label>
+        <select className="input" value={bankKey} onChange={(e) => pickBank(e.target.value)} required>
+          <option value="" disabled>Select bank…</option>
+          {SG_BANKS.map((b) => <option key={b.bic} value={b.bic}>{b.name}</option>)}
+          <option value="other">Other (enter BIC)</option>
+        </select>
+      </div>
+      <div><label className="label">Bank SWIFT / BIC *</label>
+        <input name="bank_bic" className="input font-mono uppercase" required value={bic} readOnly={bankKey !== "other"}
+          onChange={(e) => setBic(e.target.value.toUpperCase())} pattern="[A-Za-z]{6}[A-Za-z0-9]{2}([A-Za-z0-9]{3})?" title="8 or 11 characters" /></div>
+      <input type="hidden" name="bank_name" value={bankName} />
+      {bankKey === "other" && (
+        <div className="md:col-span-2"><label className="label">Bank name *</label><input className="input" required value={bankName} onChange={(e) => setBankName(e.target.value)} /></div>
+      )}
+      <div><label className="label">Account number * (digits only)</label>
+        <input name="account_number" className="input font-mono" required inputMode="numeric" pattern="[0-9\s-]{3,40}" defaultValue={supplier?.account_number} /></div>
+      <div><label className="label">Confirm account number *</label>
+        <input name="account_number_confirm" className="input font-mono" required inputMode="numeric" autoComplete="off" onPaste={(e) => e.preventDefault()} /></div>
+      <div className="md:col-span-2"><label className="label">Account holder name (as registered with bank) *</label>
+        <input name="account_name" className="input" required maxLength={140} defaultValue={supplier?.account_name} /></div>
+
+      <div className="md:col-span-2"><label className="label">Notes</label><textarea name="notes" className="input" rows={2} defaultValue={supplier?.notes ?? ""} /></div>
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" defaultChecked={supplier?.is_active ?? true} /> Active</label>
+      <div className="md:col-span-2 flex justify-end"><button className="btn-primary">Save supplier</button></div>
+    </form>
+  );
+}
