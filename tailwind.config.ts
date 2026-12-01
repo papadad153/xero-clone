@@ -1,10 +1,10 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: { brand: { DEFAULT: "#0B5CAD", dark: "#073F78", light: "#E8F1FB" } },
+      colors: { brand: { DEFAULT: "#2563EB", dark: "#1D4ED8", light: "#EFF6FF" } },
     },
   },
   plugins: [],

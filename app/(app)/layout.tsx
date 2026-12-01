@@ -22,20 +22,22 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="min-h-screen">
-      <header className="bg-brand">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="text-lg font-semibold text-white">Supplier Payments</span>
+    <div className="min-h-screen bg-slate-50">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3">
+          <div className="flex flex-wrap items-center gap-6">
+            <span className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <span className="h-2.5 w-2.5 rounded-full bg-brand" />Yacht Luxe Ops
+            </span>
             <Nav />
           </div>
-          <div className="flex items-center gap-3 text-sm text-white/80">
+          <div className="flex items-center gap-3 text-sm text-slate-500">
             <span>{profile?.full_name || user.email} · <span className="capitalize">{profile?.role}</span></span>
-            <form action={signOut}><button className="rounded-md border border-white/30 px-2 py-1 text-xs text-white hover:bg-white/10">Sign out</button></form>
+            <form action={signOut}><button className="rounded-md px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 hover:text-slate-900">Sign out</button></form>
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-8">{children}</main>
+      <main className="mx-auto max-w-7xl px-6 py-10">{children}</main>
     </div>
   );
 }

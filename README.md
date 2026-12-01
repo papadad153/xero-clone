@@ -1,3 +1,19 @@
+# Yacht Luxe Ops — Task board, Leads & Supplier Payments
+
+## Task board (`/tasks`) and Leads (`/leads`)
+- Kanban board: **To do → Doing → Done** (drag & drop or ← → on hover); cards show priority, owner, due date, team and client.
+- Filters: owner (Everyone / My tasks / each team member / Unassigned), team (Sales / Operations), priority, search.
+- Live updates: changes by teammates appear automatically (Supabase Realtime).
+- **New lead** creates the lead and procedure steps 2–12 as tasks automatically:
+  2 contact within 5 min (due = lead time + 5 min) · 3 quotations · 4 soft-book yacht · 5 client group chat (+65 8879 3609) ·
+  6 billing info to COO · 7 invoice · 8 receipt · 9 confirm charter (default due: 6 pm the day before charter) ·
+  10 order add-ons · 11 collect vendor invoices → record in Bills · 12 file to revenue table & invoices folder.
+- "Next step only" shows just each lead's next open step in To do, so the board stays clean.
+- Changing a lead's sales rep or COO owner reassigns their open steps.
+- Steps link out to WhatsApp Web, the quotation sheet, revenue table and invoices folder.
+
+---
+
 # Supplier Payments (Xero-style AP) → UOB Infinity
 
 Record supplier bills, approve them, and pay everything outstanding with **one click**: the app builds a locked payment batch and downloads an Excel file you upload to **UOB Infinity → Pay & Transfer → Upload Bulk Files**.
@@ -30,7 +46,7 @@ Column layout lives in **`lib/uob-format.ts`** (`UOB_COLUMNS`). Download the FAS
 
 ## Database
 - Supabase project: `xero-clone` (ref `mfinawchdtvlwrwyewrq`, Singapore).
-- Schema: `supabase/migrations/0001_init.sql` (already applied).
+- Schema: `supabase/migrations/0001_init.sql`, `0002_tasks_and_leads.sql` (both applied).
 - Tables: `profiles`, `company_settings`, `suppliers`, `bills`, `payment_batches`, `payments`, `audit_log`.
 - RPCs: `create_payment_batch`, `export_payment_batch`, `mark_batch_paid`, `cancel_payment_batch`, `mark_payment_failed`.
 

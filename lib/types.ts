@@ -37,3 +37,25 @@ export interface CompanySettings {
   company_name: string; uob_company_id: string | null; originating_account_number: string | null;
   originating_account_name: string | null; default_payment_method: PaymentMethod;
 }
+
+export type TaskStatus = "todo" | "doing" | "done";
+export type TaskPriority = "low" | "medium" | "high" | "urgent";
+export type Team = "sales" | "operations";
+export type LeadSource = "lead_connector" | "website" | "whatsapp" | "referral" | "other";
+export type DealStage = "new" | "quoted" | "won" | "confirmed" | "completed" | "lost";
+
+export interface TaskLink { label: string; url: string }
+
+export interface Task {
+  id: string; title: string; description: string | null; status: TaskStatus; priority: TaskPriority;
+  team: Team; owner_id: string | null; due_at: string | null; deal_id: string | null; step_no: number | null;
+  links: TaskLink[]; position: number; completed_at: string | null; created_at: string;
+}
+
+export interface Deal {
+  id: string; client_name: string; client_phone: string | null; client_email: string | null; source: LeadSource;
+  lead_received_at: string; charter_date: string | null; yacht: string | null; pax: number | null;
+  sales_rep_id: string | null; coo_owner_id: string | null; stage: DealStage; notes: string | null; created_at: string;
+}
+
+export type Member = Pick<Profile, "id" | "email" | "full_name">;
