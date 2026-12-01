@@ -66,6 +66,17 @@ export function SupplierForm({ supplier, action }: { supplier?: Supplier; action
       <div className="md:col-span-2"><label className="label">Account holder name (as registered with bank)</label>
         <input name="account_name" className="input" maxLength={140} defaultValue={supplier?.account_name ?? ""} /></div>
 
+      <div className="md:col-span-2 mt-2 border-t pt-4 text-sm font-semibold text-slate-700">PayNow (optional)</div>
+      <div>
+        <label className="label">PayNow type</label>
+        <select name="paynow_type" className="input" defaultValue={supplier?.paynow_type ?? "UEN"}>
+          <option value="UEN">Company UEN</option>
+          <option value="MOBILE">Mobile number</option>
+        </select>
+      </div>
+      <div><label className="label">PayNow UEN / mobile (8 digits, no +65)</label>
+        <input name="paynow_value" className="input font-mono" defaultValue={supplier?.paynow_value ?? ""} /></div>
+
       <div className="md:col-span-2"><label className="label">Notes</label><textarea name="notes" className="input" rows={2} defaultValue={supplier?.notes ?? ""} /></div>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" defaultChecked={supplier?.is_active ?? true} /> Active</label>
       <div className="md:col-span-2 flex justify-end"><button className="btn-primary">Save supplier</button></div>

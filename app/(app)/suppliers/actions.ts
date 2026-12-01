@@ -15,6 +15,8 @@ function parse(fd: FormData) {
     bank_bic: s("bank_bic").toUpperCase().replace(/\s/g, "") || null,
     account_number: s("account_number").replace(/[\s-]/g, "") || null,
     account_name: s("account_name") || null,
+    paynow_type: s("paynow_value") ? (s("paynow_type") === "MOBILE" ? "MOBILE" : "UEN") : null,
+    paynow_value: s("paynow_value").toUpperCase().replace(/[\s+-]/g, "").replace(/^65(?=[89]\d{7}$)/, "") || null,
     alias: s("alias") || null,
     capacity: /^\d+$/.test(s("capacity")) ? Number(s("capacity")) : null,
     company_name: s("company_name") || null,
