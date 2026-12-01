@@ -18,6 +18,7 @@ export function SupplierForm({ supplier, action }: { supplier?: Supplier; action
   return (
     <form action={action} className="card grid gap-4 md:grid-cols-2">
       {supplier && <input type="hidden" name="id" value={supplier.id} />}
+      <input type="hidden" name="account_number_original" value={supplier?.account_number ?? ""} />
       <div className="md:col-span-2"><label className="label">Supplier / yacht name *</label><input name="name" className="input" required defaultValue={supplier?.name} /></div>
       <div><label className="label">Alias</label><input name="alias" className="input" defaultValue={supplier?.alias ?? ""} /></div>
       <div><label className="label">Owner / company name</label><input name="company_name" className="input" defaultValue={supplier?.company_name ?? ""} /></div>
@@ -61,7 +62,7 @@ export function SupplierForm({ supplier, action }: { supplier?: Supplier; action
       )}
       <div><label className="label">Account number (digits only)</label>
         <input name="account_number" className="input font-mono" inputMode="numeric" pattern="[0-9\s-]{3,40}" defaultValue={supplier?.account_number ?? ""} /></div>
-      <div><label className="label">Confirm account number</label>
+      <div><label className="label">Confirm account number{supplier?.account_number ? " (only if you change it)" : ""}</label>
         <input name="account_number_confirm" className="input font-mono" inputMode="numeric" autoComplete="off" onPaste={(e) => e.preventDefault()} /></div>
       <div className="md:col-span-2"><label className="label">Account holder name (as registered with bank)</label>
         <input name="account_name" className="input" maxLength={140} defaultValue={supplier?.account_name ?? ""} /></div>

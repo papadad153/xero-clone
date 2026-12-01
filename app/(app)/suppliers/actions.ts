@@ -44,7 +44,8 @@ export async function saveSupplier(fd: FormData) {
   const path = id ? `/suppliers/${id}` : "/suppliers/new";
   const bank = [data.bank_name, data.bank_bic, data.account_number, data.account_name];
   if (bank.some(Boolean) && !bank.every(Boolean)) back(path, "error", "Bank details are incomplete. Fill in all four bank fields, or leave them all blank for now.");
-  if (data.account_number && confirm !== data.account_number) back(path, "error", "Account numbers do not match. Please re-enter.");
+  const original = String(fd.get("account_number_original") ?? "").replace(/[\s-]/g, "");
+  if (data.account_number && data.account_number !== original && confirm !== data.account_number) back(path, "error", "Account numbers do not match. Please re-enter.");
 
   const { error } = id
     ? await supabase.from("suppliers").update(data).eq("id", id)
