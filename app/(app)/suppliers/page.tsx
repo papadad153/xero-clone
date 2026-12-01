@@ -20,7 +20,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
       {suppliers.length === 0 ? <Empty>{q ? "No match." : "No suppliers yet. Add one to start recording bills."}</Empty> : (
         <div className="card overflow-x-auto p-0">
           <table className="table">
-            <thead><tr><th>Yacht</th><th>Company</th><th>Berth</th><th>Pax</th><th>Comm.</th><th>Contact</th><th>Bank</th><th>Status</th></tr></thead>
+            <thead><tr><th>Yacht</th><th>Company</th><th>Berth</th><th>Pax</th><th>Comm.</th><th>Contact</th><th>Bank</th><th>Status</th><th></th></tr></thead>
             <tbody>
               {suppliers.map((s) => (
                 <tr key={s.id}>
@@ -32,6 +32,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
                   <td className="text-xs">{s.captain_contact ?? "—"}</td>
                   <td>{s.bank_complete ? <><span>{s.bank_name}</span><div className="font-mono text-xs text-slate-400">{s.account_number}</div></> : <span className="text-amber-600">Missing</span>}</td>
                   <td>{s.is_active ? "Active" : <span className="text-slate-400">Inactive</span>}</td>
+                  <td><Link href={`/suppliers/${s.id}`} className="rounded-md border border-slate-200 px-3 py-1 text-xs font-medium text-brand hover:bg-slate-50">Edit</Link></td>
                 </tr>
               ))}
             </tbody>
