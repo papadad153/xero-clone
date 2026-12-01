@@ -21,7 +21,7 @@ export function YachtEditor({ supplierId, yacht }: { supplierId: string; yacht?:
   const setAd = (i: number, k: keyof Ad, v: string) => setAds((p) => p.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
   const setAm = (i: number, k: keyof Am, v: string) => setAms((p) => p.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
   const set = (i: number, k: keyof Row, v: string) => setRows((p) => p.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
-  const cell = "input w-full px-2 py-1 text-sm";
+  const cell = "input px-2 py-1 text-sm";
   return (
     <div className="card mb-4">
       <form action={saveYacht} className="grid gap-3 md:grid-cols-3">
@@ -54,8 +54,8 @@ export function YachtEditor({ supplierId, yacht }: { supplierId: string; yacht?:
           {ams.length > 0 && <div className="mb-1 flex gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"><span className="flex-1">Item</span><span className="w-28">Quantity</span><span className="w-[52px]" /></div>}
           {ams.map((a, i) => (
             <div key={i} className="mb-1 flex gap-2">
-              <input name="amenity_name" className={`${cell} flex-1`} placeholder="Item, e.g. Karaoke KTV" value={a.name} onChange={(e) => setAm(i, "name", e.target.value)} />
-              <input name="amenity_qty" className={`${cell} w-28`} placeholder="1 Unit" value={a.qty} onChange={(e) => setAm(i, "qty", e.target.value)} />
+              <input name="amenity_name" className={`${cell} min-w-0 flex-1`} placeholder="Item, e.g. Karaoke KTV" value={a.name} onChange={(e) => setAm(i, "name", e.target.value)} />
+              <input name="amenity_qty" className={`${cell} w-28 shrink-0`} placeholder="1 Unit" value={a.qty} onChange={(e) => setAm(i, "qty", e.target.value)} />
               <button type="button" className="text-xs text-slate-400 hover:text-red-600" onClick={() => setAms((p) => p.filter((_, j) => j !== i))}>Remove</button>
             </div>
           ))}
@@ -67,9 +67,9 @@ export function YachtEditor({ supplierId, yacht }: { supplierId: string; yacht?:
           {ads.length > 0 && <div className="mb-1 flex gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"><span className="flex-1">Item</span><span className="w-28">Quantity</span><span className="w-32">Price (S$)</span><span className="w-[52px]" /></div>}
           {ads.map((a, i) => (
             <div key={i} className="mb-1 flex gap-2">
-              <input name="addon_name" className={`${cell} flex-1`} placeholder="Item, e.g. Jet ski" value={a.name} onChange={(e) => setAd(i, "name", e.target.value)} />
-              <input name="addon_unit" className={`${cell} w-28`} placeholder="1 Unit" value={a.unit} onChange={(e) => setAd(i, "unit", e.target.value)} />
-              <input name="addon_price" type="number" step="0.01" min={0} className={`${cell} w-32`} placeholder="0.00" value={a.price} onChange={(e) => setAd(i, "price", e.target.value)} />
+              <input name="addon_name" className={`${cell} min-w-0 flex-1`} placeholder="Item, e.g. Jet ski" value={a.name} onChange={(e) => setAd(i, "name", e.target.value)} />
+              <input name="addon_unit" className={`${cell} w-28 shrink-0`} placeholder="1 Unit" value={a.unit} onChange={(e) => setAd(i, "unit", e.target.value)} />
+              <input name="addon_price" type="number" step="0.01" min={0} className={`${cell} w-32 shrink-0`} placeholder="0.00" value={a.price} onChange={(e) => setAd(i, "price", e.target.value)} />
               <button type="button" className="text-xs text-slate-400 hover:text-red-600" onClick={() => setAds((p) => p.filter((_, j) => j !== i))}>Remove</button>
             </div>
           ))}
