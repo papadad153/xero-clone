@@ -24,10 +24,12 @@ export async function saveYacht(fd: FormData) {
   rates.sort((a, b) => a.min - b.min);
   for (let i = 1; i < rates.length; i++)
     if (rates[i].min <= rates[i - 1].max) back(path, "error", `${name}: guest ranges overlap (${rates[i - 1].min}–${rates[i - 1].max} and ${rates[i].min}–${rates[i].max}).`);
+  const an = fd.getAll("amenity_name"), aq = fd.getAll("amenity_qty");
+  const amenities = an.map((n, i) => ({ name: String(n).trim(), qty: String(aq[i] ?? "").trim() })).filter((a) => a.name);
   const hours = Number(String(fd.get("base_hours") ?? "").trim());
   const { error } = await supabase.rpc("save_yacht", {
     p_id: id, p_supplier: supplierId, p_name: name, p_max_pax: int(fd.get("max_pax")),
-    p_base_hours: hours > 0 ? hours : null, p_rates: rates,
+    p_base_hours: hours > 0 ? hours : null, p_rates: rates, p_amenities: amenities,
   });
   if (error) back(path, "error", dbError(error));
   revalidatePath(path);

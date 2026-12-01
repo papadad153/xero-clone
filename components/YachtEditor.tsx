@@ -4,6 +4,7 @@ import type { Yacht } from "@/lib/types";
 import { saveYacht, deleteYacht } from "@/app/(app)/suppliers/yacht-actions";
 
 type Row = { min: string; max: string; wd: string; we: string; ph: string };
+type Am = { name: string; qty: string };
 const blank = (): Row => ({ min: "", max: "", wd: "", we: "", ph: "" });
 
 export function YachtEditor({ supplierId, yacht }: { supplierId: string; yacht?: Yacht }) {
@@ -12,6 +13,9 @@ export function YachtEditor({ supplierId, yacht }: { supplierId: string; yacht?:
       min: String(x.min_pax), max: String(x.max_pax), wd: x.weekday_rate ?? "", we: x.weekend_rate ?? "", ph: x.holiday_rate ?? "" }));
     return r.length ? r : [blank(), blank(), blank()];
   });
+  const [ams, setAms] = useState<Am[]>(() =>
+    (yacht?.yacht_amenities ?? []).slice().sort((a, b) => a.position - b.position).map((a) => ({ name: a.name, qty: a.quantity })));
+  const setAm = (i: number, k: keyof Am, v: string) => setAms((p) => p.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
   const set = (i: number, k: keyof Row, v: string) => setRows((p) => p.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
   const cell = "input w-full px-2 py-1 text-sm";
   return (
@@ -39,6 +43,18 @@ export function YachtEditor({ supplierId, yacht }: { supplierId: string; yacht?:
             </tbody>
           </table>
           <button type="button" className="mt-1 text-sm text-brand" onClick={() => setRows((p) => [...p, blank()])}>+ Add tier</button>
+        </div>
+        <div className="md:col-span-3">
+          <div className="mb-1 text-sm font-semibold text-slate-700">Amenities &amp; complimentary items</div>
+          <p className="mb-2 text-xs text-slate-500">Listed as “Complimentary” on invoices for this yacht.</p>
+          {ams.map((a, i) => (
+            <div key={i} className="mb-1 flex gap-2">
+              <input name="amenity_name" className={`${cell} flex-1`} placeholder="e.g. Karaoke KTV" value={a.name} onChange={(e) => setAm(i, "name", e.target.value)} />
+              <input name="amenity_qty" className={`${cell} w-28`} placeholder="1 Unit" value={a.qty} onChange={(e) => setAm(i, "qty", e.target.value)} />
+              <button type="button" className="text-xs text-slate-400 hover:text-red-600" onClick={() => setAms((p) => p.filter((_, j) => j !== i))}>Remove</button>
+            </div>
+          ))}
+          <button type="button" className="mt-1 text-sm text-brand" onClick={() => setAms((p) => [...p, { name: "", qty: "1 Unit" }])}>+ Add item</button>
         </div>
         <div className="md:col-span-3 flex justify-end"><button className="btn-primary">Save yacht</button></div>
       </form>
