@@ -11,10 +11,23 @@ function parse(fd: FormData) {
     uen: s("uen") || null,
     email: s("email") || null,
     phone: s("phone") || null,
-    bank_name: s("bank_name"),
-    bank_bic: s("bank_bic").toUpperCase().replace(/\s/g, ""),
-    account_number: s("account_number").replace(/[\s-]/g, ""),
-    account_name: s("account_name"),
+    bank_name: s("bank_name") || null,
+    bank_bic: s("bank_bic").toUpperCase().replace(/\s/g, "") || null,
+    account_number: s("account_number").replace(/[\s-]/g, "") || null,
+    account_name: s("account_name") || null,
+    alias: s("alias") || null,
+    capacity: /^\d+$/.test(s("capacity")) ? Number(s("capacity")) : null,
+    company_name: s("company_name") || null,
+    berth: s("berth") || null,
+    commission_pct: s("commission_pct") !== "" && !isNaN(Number(s("commission_pct"))) ? Number(s("commission_pct")) : null,
+    gst: s("gst") || null,
+    pet_friendly: s("pet_friendly") || null,
+    availability_calendar: s("availability_calendar") || null,
+    calendar_name: s("calendar_name") || null,
+    wa_chat: s("wa_chat") || null,
+    meet_up_point: s("meet_up_point") || null,
+    captain_contact: s("captain_contact") || null,
+    address: s("address") || null,
     payment_method: s("payment_method") === "FAST" ? "FAST" : "GIRO",
     is_active: fd.get("is_active") === "on",
     notes: s("notes") || null,
@@ -27,7 +40,9 @@ export async function saveSupplier(fd: FormData) {
   const data = parse(fd);
   const confirm = String(fd.get("account_number_confirm") ?? "").replace(/[\s-]/g, "");
   const path = id ? `/suppliers/${id}` : "/suppliers/new";
-  if (confirm !== data.account_number) back(path, "error", "Account numbers do not match. Please re-enter.");
+  const bank = [data.bank_name, data.bank_bic, data.account_number, data.account_name];
+  if (bank.some(Boolean) && !bank.every(Boolean)) back(path, "error", "Bank details are incomplete. Fill in all four bank fields, or leave them all blank for now.");
+  if (data.account_number && confirm !== data.account_number) back(path, "error", "Account numbers do not match. Please re-enter.");
 
   const { error } = id
     ? await supabase.from("suppliers").update(data).eq("id", id)

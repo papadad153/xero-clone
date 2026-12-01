@@ -8,8 +8,11 @@ export interface Profile { id: string; email: string; full_name: string | null; 
 
 export interface Supplier {
   id: string; name: string; uen: string | null; email: string | null; phone: string | null;
-  bank_name: string; bank_bic: string; account_number: string; account_name: string;
-  payment_method: PaymentMethod; is_active: boolean; notes: string | null;
+  bank_name: string | null; bank_bic: string | null; account_number: string | null; account_name: string | null;
+  payment_method: PaymentMethod; is_active: boolean; notes: string | null; bank_complete: boolean;
+  alias: string | null; capacity: number | null; availability_calendar: string | null; calendar_name: string | null;
+  wa_chat: string | null; company_name: string | null; berth: string | null; pet_friendly: string | null;
+  gst: string | null; commission_pct: number | null; meet_up_point: string | null; captain_contact: string | null; address: string | null;
 }
 
 export interface Bill {
