@@ -13,7 +13,7 @@ export default async function EditSupplier({ params, searchParams }: { params: P
   const { supabase } = await getSessionProfile();
   const { data } = await supabase.from("suppliers").select("*").eq("id", id).single();
   if (!data) notFound();
-  const { data: ys } = await supabase.from("yachts").select("*, yacht_rates(*), yacht_amenities(*)").eq("supplier_id", id).order("created_at");
+  const { data: ys } = await supabase.from("yachts").select("*, yacht_rates(*), yacht_amenities(*), yacht_addons(*)").eq("supplier_id", id).order("created_at");
   const yachts = (ys ?? []) as Yacht[];
   return (
     <div className="max-w-4xl">

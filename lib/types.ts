@@ -64,6 +64,7 @@ export interface Deal {
 export type Member = Pick<Profile, "id" | "email" | "full_name">;
 
 export interface YachtRate { id?: string; min_pax: number; max_pax: number; weekday_rate: string | null; weekend_rate: string | null; holiday_rate: string | null }
-export interface Yacht { id: string; supplier_id: string; name: string; max_pax: number | null; base_hours: string | null; is_active: boolean; yacht_rates?: YachtRate[]; yacht_amenities?: YachtAmenity[] }
+export interface Yacht { id: string; supplier_id: string; name: string; max_pax: number | null; base_hours: string | null; is_active: boolean; yacht_rates?: YachtRate[]; yacht_amenities?: YachtAmenity[]; yacht_addons?: YachtAddon[] }
 
 export interface YachtAmenity { id?: string; position: number; name: string; quantity: string }
+export interface YachtAddon { id?: string; position: number; name: string; unit_label: string; price: string | null }
