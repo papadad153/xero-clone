@@ -1,0 +1,53 @@
+"use client";
+import { useState } from "react";
+import type { Yacht } from "@/lib/types";
+import { saveYacht, deleteYacht } from "@/app/(app)/suppliers/yacht-actions";
+
+type Row = { min: string; max: string; wd: string; we: string; ph: string };
+const blank = (): Row => ({ min: "", max: "", wd: "", we: "", ph: "" });
+
+export function YachtEditor({ supplierId, yacht }: { supplierId: string; yacht?: Yacht }) {
+  const [rows, setRows] = useState<Row[]>(() => {
+    const r = (yacht?.yacht_rates ?? []).slice().sort((a, b) => a.min_pax - b.min_pax).map((x) => ({
+      min: String(x.min_pax), max: String(x.max_pax), wd: x.weekday_rate ?? "", we: x.weekend_rate ?? "", ph: x.holiday_rate ?? "" }));
+    return r.length ? r : [blank(), blank(), blank()];
+  });
+  const set = (i: number, k: keyof Row, v: string) => setRows((p) => p.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
+  const cell = "input w-full px-2 py-1 text-sm";
+  return (
+    <div className="card mb-4">
+      <form action={saveYacht} className="grid gap-3 md:grid-cols-3">
+        <input type="hidden" name="supplier_id" value={supplierId} />
+        {yacht && <input type="hidden" name="id" value={yacht.id} />}
+        <div className="md:col-span-1"><label className="label">Yacht name *</label><input name="name" className="input" required defaultValue={yacht?.name ?? ""} /></div>
+        <div><label className="label">Max headcount</label><input name="max_pax" type="number" min={1} className="input" defaultValue={yacht?.max_pax ?? ""} /></div>
+        <div><label className="label">Base charter (hours)</label><input name="base_hours" type="number" step="0.5" min={0.5} className="input" defaultValue={yacht?.base_hours ?? ""} /></div>
+        <div className="md:col-span-3 overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead><tr className="text-left text-xs text-slate-500"><th className="pb-1">Guests from</th><th>to</th><th>Weekday (S$)</th><th>Weekend (S$)</th><th>Public holiday (S$)</th><th /></tr></thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={i}>
+                  <td className="pr-2 pb-1"><input name="min" type="number" min={0} className={cell} value={r.min} onChange={(e) => set(i, "min", e.target.value)} /></td>
+                  <td className="pr-2 pb-1"><input name="max" type="number" min={0} className={cell} value={r.max} onChange={(e) => set(i, "max", e.target.value)} /></td>
+                  <td className="pr-2 pb-1"><input name="wd" type="number" step="0.01" min={0} className={cell} value={r.wd} onChange={(e) => set(i, "wd", e.target.value)} /></td>
+                  <td className="pr-2 pb-1"><input name="we" type="number" step="0.01" min={0} className={cell} value={r.we} onChange={(e) => set(i, "we", e.target.value)} /></td>
+                  <td className="pr-2 pb-1"><input name="ph" type="number" step="0.01" min={0} className={cell} value={r.ph} onChange={(e) => set(i, "ph", e.target.value)} /></td>
+                  <td className="pb-1"><button type="button" className="text-xs text-slate-400 hover:text-red-600" onClick={() => setRows((p) => p.filter((_, j) => j !== i))}>Remove</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <button type="button" className="mt-1 text-sm text-brand" onClick={() => setRows((p) => [...p, blank()])}>+ Add tier</button>
+        </div>
+        <div className="md:col-span-3 flex justify-end"><button className="btn-primary">Save yacht</button></div>
+      </form>
+      {yacht && (
+        <form action={deleteYacht} className="mt-2 text-right" onSubmit={(e) => { if (!confirm(`Remove ${yacht.name} and its pricing?`)) e.preventDefault(); }}>
+          <input type="hidden" name="id" value={yacht.id} /><input type="hidden" name="supplier_id" value={supplierId} />
+          <button className="text-xs text-slate-400 hover:text-red-600">Remove yacht</button>
+        </form>
+      )}
+    </div>
+  );
+}
